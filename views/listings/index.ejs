@@ -16,7 +16,8 @@
             <div class="card-img-overlay"></div>
             <div class="card-body">
               <p class="card-text listing-title"><%= listing.title %></p>
-              <p class="listing-price"><i>&#8377; <%= listing.price.toLocaleString("en-IN") %> for 2 nights</i></p>
+              <% const rentalType = listing.rentalType || "short-term"; %>
+              <p class="listing-price"><i>&#8377; <%= listing.price.toLocaleString("en-IN") %> <%= rentalType === "long-term" ? "per month" : "for 1 day" %></i></p>
             </div>
           </div>
         </a>
