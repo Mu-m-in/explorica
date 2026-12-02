@@ -1,27 +1,68 @@
 <% layout('layout/boilerplate') -%>
-  <% if(typeof q !=="undefined") { %>
-    <div class="text-center mb-4">
-      <h3>Search results for "<%=q %>"</h3>
-    </div>
-  <% } %>
-  <div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-2 row-cols-1 g-4 listings-grid">
-   <% if(allListings.length === 0) { %>
-      <p class="col text-center mb-4">No Listings found</p>
-    <% } else {%>
-    <% for(let listing of allListings) { %>
-      <div class="col">
-        <a href="/listings/<%=listing._id%>" class="listing-link">
-          <div class="card h-100">
-            <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.title %>">
-            <div class="card-img-overlay"></div>
-            <div class="card-body">
-              <p class="card-text listing-title"><%= listing.title %></p>
-              <% const rentalType = listing.rentalType || "short-term"; %>
-              <p class="listing-price"><i>&#8377; <%= listing.price.toLocaleString("en-IN") %> <%= rentalType === "long-term" ? "per month" : "for 1 day" %></i></p>
-            </div>
-          </div>
-        </a>
-      </div>
+
+<section class="catalogue">
+    <header class="catalogue-intro">
+        <% if(typeof q !== "undefined" && q) { %>
+            <p class="catalogue-eyebrow">Search results</p>
+            <h1>Stays matching "<%= q %>"</h1>
+        <% } else { %>
+            <p class="catalogue-eyebrow">Explore Explorica</p>
+            <h1>Find your next stay</h1>
+            <p class="catalogue-subtitle">Discover places worth staying in.</p>
+        <% } %>
+
+        <form class="catalogue-search" role="search" method="get" action="/listings/search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" name="q" value="<%= typeof q !== "undefined" ? q : "" %>" placeholder="Search properties or destinations" aria-label="Search properties or destinations">
+            <button type="submit" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <span>Search</span>
+            </button>
+        </form>
+    </header>
+
+    <% if(allListings.length === 0) { %>
+        <div class="empty-state">
+            <i class="fa-regular fa-compass" aria-hidden="true"></i>
+            <h2>No listings found</h2>
+            <p>Try another property name or destination.</p>
+            <a href="/listings">View all properties</a>
+        </div>
+    <% } else { %>
+        <div class="listing-grid">
+            <% for(let listing of allListings) { %>
+                <article class="listing-card">
+                    <a href="/listings/<%=listing._id%>" class="listing-link" aria-label="View <%= listing.title %>">
+                        <div class="listing-media">
+                            <% if (listing.image && listing.image.url) { %>
+                                <img src="<%= listing.image.url %>" alt="<%= listing.title %>" loading="lazy" data-fallback>
+                            <% } else { %>
+                                <div class="image-placeholder" role="img" aria-label="No property image available">
+                                    <i class="fa-regular fa-image" aria-hidden="true"></i>
+                                </div>
+                            <% } %>
+                        </div>
+                        <div class="listing-card-body">
+                            <div class="listing-heading">
+                                <h2><%= listing.title %></h2>
+                                <% if (listing.reviews && listing.reviews.length) { %>
+                                                    <% let ratingTotal = 0; for (let review of listing.reviews) { ratingTotal += review.rating || 0; } %>
+                                    <span class="listing-review" title="<%= listing.reviews.length %> reviews">
+                                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                                        <%= (ratingTotal / listing.reviews.length).toFixed(1) %>
+                                    </span>
+                                <% } %>
+                            </div>
+                            <p class="listing-location"><%= listing.location %>, <%= listing.country %></p>
+                            <% const rentalType = listing.rentalType || "short-term"; %>
+                            <p class="listing-price">
+                                <strong>&#8377;<%= listing.price.toLocaleString("en-IN") %></strong>
+                                <span><%= rentalType === "long-term" ? "per month" : "per night" %></span>
+                            </p>
+                        </div>
+                    </a>
+                </article>
+            <% } %>
+        </div>
     <% } %>
-    <% } %>
-</div>
+</section>

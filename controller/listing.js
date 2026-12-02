@@ -2,7 +2,7 @@ const { fileLoader } = require("ejs");
 const Listing = require("../models/listing.js");
 
 module.exports.index = async(req,res)=>{
-    const allListings = await Listing.find({});
+    const allListings = await Listing.find({}).populate("reviews");
     res.render("listings/index.ejs",{allListings});
 }
 
@@ -82,7 +82,7 @@ module.exports.search = async(req,res)=>{
 
                
             ],
-        })
+        }).populate("reviews")
     :[];
     res.render("listings/index.ejs",{allListings,q});
 
