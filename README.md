@@ -11,14 +11,20 @@
 ## ✨ Features
 
 - **Property Discovery** — Browse available property listings with images, pricing, locations, and details.
-- **Property Management** — Create, view, edit, and delete listings through the application's listing workflows.
+- **Search** — Find properties by title, location, or country.
+- **Short- and Long-Term Rentals** — Support nightly and monthly listings with the rental type displayed on each listing.
+- **Property Management** — Create, view, edit, and delete listings through protected owner workflows.
+- **Booking Requests** — Logged-in users can request bookings for available dates and track their booking status.
+- **Booking Management** — Owners can approve or reject requests, while renters can cancel pending or approved bookings.
+- **Availability Checks** — Approved bookings reserve dates, prevent overlapping reservations, and expire pending requests after 48 hours.
 - **User Authentication** — Register and log in using Passport.js with a local authentication strategy.
-- **Reviews** — Add and manage property reviews through the review system.
+- **Reviews** — Add property reviews and ratings through the review system.
 - **Image Uploads** — Upload and display property images using Cloudinary.
 - **Database Persistence** — Store application data using MongoDB and Mongoose.
 - **Session Management** — Maintain user sessions with Express Session and MongoDB-backed session storage.
 - **Input Validation** — Validate listing and review data using Joi and application middleware.
-- **Responsive Interface** — Render dynamic pages using EJS templates, reusable layouts, Bootstrap, and custom CSS.
+- **Responsive Interface** — A redesigned EJS interface with reusable layouts, Bootstrap, custom CSS, and mobile navigation.
+- **Health Monitoring** — Expose a lightweight `/health` JSON endpoint for deployment monitoring.
 - **Cloud Deployment** — Run the application publicly through Render with configuration supplied through environment variables.
 
 ## 🛠️ Tech Stack
@@ -44,9 +50,14 @@ explorica/
 ├── init/             # Initialization and seed data
 ├── models/           # Mongoose data models
 ├── public/           # Static assets, CSS and JavaScript
-├── routes/           # Listing, review and user routes
+├── routes/           # Listing, booking, review and user routes
 ├── utils/            # Shared utility functions
 ├── views/            # EJS templates and page layouts
+│   ├── bookings/     # Booking request and management views
+│   ├── listings/     # Listing catalogue and management views
+│   ├── users/        # Authentication views
+│   ├── includes/     # Navbar, footer and flash partials
+│   └── layout/       # Shared page layout
 ├── app.js            # Express application entry point
 ├── cloudConfig.js    # Cloudinary configuration
 ├── middleware.js     # Custom middleware
@@ -108,6 +119,14 @@ npm start
 
 Open the local URL configured by the application in your browser. The default port is `3000`, unless overridden by the `PORT` environment variable.
 
+Check that the server is running with:
+
+```bash
+curl http://localhost:3000/health
+```
+
+The health endpoint returns a JSON response containing the application status, server timestamp, and process uptime.
+
 ## ☁️ Deployment
 
 Explorica is deployed on Render.
@@ -144,9 +163,13 @@ Before considering a deployment ready, verify:
 - Registration, login, and logout work correctly.
 - Listings and reviews persist in MongoDB.
 - Listing creation, editing, and deletion behave as expected.
+- Property search returns matching titles, locations, and countries.
+- Short-term and long-term listing pricing is displayed correctly.
+- Booking requests, approval/rejection, cancellation, expiration, and date conflicts work correctly.
 - Image uploads work through Cloudinary.
 - Session state remains consistent across requests.
 - Invalid input and unauthorized actions are handled correctly.
+- `GET /health` returns HTTP 200 and a valid JSON response.
 
 ## 🗺️ Future Improvements
 
@@ -156,7 +179,8 @@ Potential enhancements for Explorica include:
 - Interactive maps and location-based discovery.
 - Pagination and sorting.
 - Improved property galleries.
-- Booking availability and reservation workflows.
+- Payment processing and reservation checkout.
+- Email or in-app booking notifications.
 - Automated tests and continuous integration.
 - More detailed property amenities and pricing information.
 
